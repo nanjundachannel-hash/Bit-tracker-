@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<!-- ============================================================
+  BITCOIN PRICE TRACKER — Complete Monetized Website
+  Author: KarnatakaInfo / Your Name
+  Version: 1.0
+
+  HOW TO DEPLOY:
+  - Vercel/Netlify: upload this file as index.html
+  - Blogger: paste into HTML widget
+  - GitHub Pages: push to repo as index.html
+
+  HOW TO EARN:
+  1. Google AdSense → replace ad placeholder divs with <ins> code
+  2. PropellerAds → paste their script tag (no approval wait)
+  3. Affiliate links → Binance, CoinDCX, WazirX (already included)
+  4. UPI Donations → replace UPI ID and QR code below
+  5. "Buy Me a Coffee" → replace button link with your profile
+============================================================ -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ===== SEO META TAGS ===== -->
+<title>Bitcoin Price Today in India | BTC to INR Live | CryptoTrack India</title>
+<meta name="description" content="Live Bitcoin price in INR and USD. Real-time BTC price tracker with 7-day chart, market cap, 24h volume. Updated every 60 seconds. Free Bitcoin price tracker India.">
+<meta name="keywords" content="bitcoin price today, BTC to INR, bitcoin price india, cryptocurrency price, bitcoin live price, BTC USD, bitcoin price tracker">
+<meta name="author" content="CryptoTrack India">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yourdomain.com/">
+
+<!-- ===== OPEN GRAPH (Social Media) ===== -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bitcoin Price Today in India | Live BTC to INR">
+<meta property="og:description" content="Track real-time Bitcoin prices in INR and USD. Free live crypto tracker updated every 60 seconds.">
+<meta property="og:image" content="https://yourdomain.com/og-image.png">
+<meta property="og:url" content="https://yourdomain.com/">
+<meta property="og:site_name" content="CryptoTrack India">
+
+<!-- ===== TWITTER CARD ===== -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bitcoin Price Today in India | Live BTC to INR">
+<meta name="twitter:description" content="Real-time Bitcoin price tracker. BTC to INR live. Updated every 60 seconds.">
+
+<!-- ===== GOOGLE FONTS ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- ===== CHART.JS ===== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+
+<!--
+  ===== GOOGLE ADSENSE AUTO ADS =====
+  STEP 1: Replace YOUR-PUBLISHER-ID with your real AdSense publisher ID
+  STEP 2: Uncomment the code below
+  STEP 3: AdSense Auto Ads will automatically place ads across the page
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR-PUBLISHER-ID" crossorigin="anonymous"></script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({ google_ad_client: "ca-pub-YOUR-PUBLISHER-ID", enable_page_level_ads: true });</script>
+
+  ===== PROPELLER ADS (No approval needed — earns immediately) =====
+  Alternative if AdSense not yet approved. Get script from propellerads.com:
+  <script>(function(d,z,s){s.src='https://'+d+'/401/'+z;try{(document.body||document.documentElement).appendChild(s)}catch(e){}})('glizauvo.net',YOUR-ZONE-ID,document.createElement('script'))</script>
+-->
+
+<style>
+/* ============================================================
+   CSS VARIABLES — Light/Dark Theme
+   ============================================================ */
+:root {
+  --bg-primary: #0D0D0D;
+  --bg-secondary: #141414;
+  --bg-card: #1A1A1A;
+  --bg-card-hover: #222222;
+  --border: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.15);
+  --text-primary: #F5F5F5;
+  --text-secondary: #999999;
+  --text-muted: #666666;
+  --orange: #F7931A;
+  --orange-dim: rgba(247,147,26,0.12);
+  --orange-glow: rgba(247,147,26,0.3);
+  --green: #00C896;
+  --green-dim: rgba(0,200,150,0.1);
+  --red: #FF4757;
+  --red-dim: rgba(255,71,87,0.1);
+  --blue: #4A90E2;
+  --purple: #8B5CF6;
+  --ad-border: rgba(247,147,26,0.2);
+  --ad-bg: rgba(247,147,26,0.04);
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --font: 'Space Grotesk', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+[data-theme="light"] {
+  --bg-primary: #F5F5F0;
+  --bg-secondary: #EBEBЕ5;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F8F8F4;
+  --border: rgba(0,0,0,0.08);
+  --border-strong: rgba(0,0,0,0.15);
+  --text-primary: #111111;
+  --text-secondary: #555555;
+  --text-muted: #888888;
+  --orange-dim: rgba(247,147,26,0.08);
+  --orange-glow: rgba(247,147,26,0.2);
+  --green-dim: rgba(0,200,150,0.08);
+  --red-dim: rgba(255,71,87,0.08);
+  --ad-border: rgba(247,147,26,0.25);
+  --ad-bg: rgba(247,147,26,0.05);
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  transition: background 0.3s, color 0.3s;
+  min-height: 100vh;
+}
+a { color: var(--orange); text-decoration: none; transition: opacity 0.2s; }
+a:hover { opacity: 0.8; }
+img { max-width: 100%; }
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 3px; }
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.page-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 24px;
+  margin-top: 24px;
+}
+@media(max-width: 900px) { .page-grid { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   NAV HEADER
+   ============================================================ */
+.nav {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 16px;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.btc-icon {
+  width: 36px; height: 36px;
+  background: var(--orange);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 900; color: white;
+  flex-shrink: 0;
+}
+.nav-links { display: flex; gap: 6px; }
+.nav-link {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-family: var(--font);
+  transition: all 0.2s;
+}
+.nav-link:hover, .nav-link.active { color: var(--orange); background: var(--orange-dim); }
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.theme-btn {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  transition: all 0.2s;
+  color: var(--text-primary);
+}
+.theme-btn:hover { border-color: var(--orange); }
+.live-dot {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--green);
+  font-family: var(--mono);
+}
+.dot {
+  width: 8px; height: 8px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: blink 1.5s ease infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* ============================================================
+   TOP AD BANNER
+   ============================================================ */
+.ad-top-wrap {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 0;
+  text-align: center;
+}
+.ad-label {
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+}
+.ad-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ad-bg);
+  border: 1px dashed var(--ad-border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.ad-slot:hover { border-color: var(--orange); color: var(--orange); }
+.ad-slot.leaderboard { width: min(728px, 100%); height: 70px; }
+.ad-slot.medium-rect { width: 300px; height: 250px; }
+.ad-slot.large-rect { width: 300px; height: 600px; }
+.ad-slot.banner { width: 100%; height: 90px; }
+.ad-slot.infeed { width: 100%; height: 90px; }
+
+/* ============================================================
+   HERO PRICE SECTION
+   ============================================================ */
+.hero {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '₿';
+  position: absolute;
+  right: -20px; top: -30px;
+  font-size: 180px;
+  font-weight: 900;
+  color: var(--orange);
+  opacity: 0.04;
+  pointer-events: none;
+  line-height: 1;
+}
+.hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.coin-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.coin-icon {
+  width: 48px; height: 48px;
+  background: var(--orange);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; font-weight: 900; color: white;
+}
+.coin-label h1 { font-size: 20px; font-weight: 600; }
+.coin-label p { font-size: 13px; color: var(--text-secondary); }
+.refresh-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--orange-dim);
+  border: 1px solid var(--ad-border);
+  color: var(--orange);
+  border-radius: 20px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font);
+  transition: all 0.2s;
+}
+.refresh-btn:hover { background: var(--orange); color: white; }
+.refresh-btn.spinning svg { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.price-display { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.price-usd {
+  font-family: var(--mono);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+  letter-spacing: -1px;
+}
+.price-inr {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.price-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--mono);
+}
+.price-change.up { background: var(--green-dim); color: var(--green); }
+.price-change.down { background: var(--red-dim); color: var(--red); }
+
+.last-updated {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--mono);
+  margin-top: 8px;
+}
+
+/* Stats grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+@media(max-width:600px) { .stats-grid { grid-template-columns: 1fr 1fr; } }
+.stat-item { }
+.stat-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.stat-value { font-family: var(--mono); font-size: 15px; font-weight: 500; color: var(--text-primary); }
+.stat-sub { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+/* ============================================================
+   CHART CARD
+   ============================================================ */
+.chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.card-title { font-size: 16px; font-weight: 600; }
+.chart-periods { display: flex; gap: 4px; }
+.period-btn {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font);
+  transition: all 0.2s;
+}
+.period-btn.active, .period-btn:hover { background: var(--orange); color: white; border-color: var(--orange); }
+.chart-wrap { position: relative; height: 260px; }
+
+/* ============================================================
+   AFFILIATE SECTION
+   ============================================================ */
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+.affiliate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.aff-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  text-align: center;
+  transition: all 0.2s;
+  cursor: pointer;
+  display: block;
+  color: var(--text-primary);
+}
+.aff-card:hover { border-color: var(--orange); background: var(--bg-card-hover); transform: translateY(-2px); box-shadow: var(--shadow); }
+.aff-logo { font-size: 22px; margin-bottom: 6px; }
+.aff-name { font-size: 13px; font-weight: 600; }
+.aff-offer { font-size: 11px; color: var(--orange); margin-top: 3px; }
+.aff-badge {
+  display: inline-block;
+  background: var(--orange-dim);
+  color: var(--orange);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+/* Middle ad */
+.ad-middle {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* ============================================================
+   CALCULATOR CARD
+   ============================================================ */
+.calc-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.input-group label { font-size: 12px; color: var(--text-secondary); display: block; margin-bottom: 6px; font-weight: 500; }
+.input-group input, .input-group select {
+  width: 100%;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: var(--mono);
+  color: var(--text-primary);
+  outline: none;
+  transition: border 0.2s;
+}
+.input-group input:focus, .input-group select:focus { border-color: var(--orange); }
+.input-group select option { background: var(--bg-card); }
+.calc-result {
+  background: var(--orange-dim);
+  border: 1px solid var(--ad-border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--orange);
+  text-align: center;
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+.sidebar { display: flex; flex-direction: column; gap: 16px; }
+.sidebar-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.sidebar-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Sticky sidebar ad */
+.sticky-ad { position: sticky; top: 80px; }
+
+/* ============================================================
+   DONATE / UPI SECTION
+   ============================================================ */
+.upi-section { text-align: center; }
+.qr-placeholder {
+  width: 140px; height: 140px;
+  margin: 0 auto 12px;
+  background: white;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--border-strong);
+  overflow: hidden;
+}
+/* Replace the QR canvas with a real QR image:
+   <img src="your-qr-code.png" alt="UPI QR Code" style="width:100%;height:100%;object-fit:cover;"> */
+.qr-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  padding: 8px;
+  width: 100%; height: 100%;
+}
+.qr-cell { border-radius: 1px; background: #111; }
+.upi-id-box {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.copy-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 14px;
+  padding: 2px;
+  transition: color 0.2s;
+}
+.copy-btn:hover { color: var(--orange); }
+.bank-details { font-size: 12px; color: var(--text-secondary); text-align: left; }
+.bank-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid var(--border); }
+.bank-row:last-child { border-bottom: none; }
+.bank-key { color: var(--text-muted); }
+.bank-val { font-family: var(--mono); font-size: 11px; color: var(--text-primary); }
+
+.donate-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.donate-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  border: none;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: all 0.2s;
+}
+.btn-coffee { background: #FFDD00; color: #222; }
+.btn-upi { background: var(--orange); color: white; }
+.btn-coffee:hover, .btn-upi:hover { opacity: 0.88; transform: translateY(-1px); }
+
+/* ============================================================
+   QUICK STATS SIDEBAR
+   ============================================================ */
+.quick-stat { padding: 8px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 13px; }
+.quick-stat:last-child { border-bottom: none; }
+.qs-label { color: var(--text-secondary); }
+.qs-value { font-family: var(--mono); font-weight: 600; }
+
+/* ============================================================
+   NEWS TICKER
+   ============================================================ */
+.ticker {
+  background: var(--orange);
+  color: white;
+  padding: 8px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker-inner {
+  display: inline-block;
+  animation: ticker 40s linear infinite;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+@keyframes ticker { from{transform:translateX(100vw)} to{transform:translateX(-100%)} }
+
+/* ============================================================
+   SUPPORT NOTE
+   ============================================================ */
+.support-note {
+  text-align: center;
+  padding: 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--orange-dim);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--ad-border);
+  margin-bottom: 20px;
+}
+
+/* ============================================================
+   PAGE SECTIONS (About / Contact / Privacy)
+   ============================================================ */
+.page-section { display: none; }
+.page-section.active { display: block; }
+.content-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-bottom: 20px;
+  max-width: 800px;
+}
+.content-card h2 { font-size: 24px; font-weight: 700; margin-bottom: 16px; color: var(--orange); }
+.content-card h3 { font-size: 16px; font-weight: 600; margin: 20px 0 8px; }
+.content-card p { color: var(--text-secondary); line-height: 1.8; margin-bottom: 12px; }
+.content-card ul { color: var(--text-secondary); padding-left: 20px; margin-bottom: 12px; }
+.content-card ul li { margin-bottom: 6px; line-height: 1.7; }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--text-secondary); }
+.form-group input, .form-group textarea {
+  width: 100%;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: var(--font);
+  color: var(--text-primary);
+  outline: none;
+  transition: border 0.2s;
+}
+.form-group input:focus, .form-group textarea:focus { border-color: var(--orange); }
+.form-group textarea { resize: vertical; min-height: 120px; }
+.submit-btn {
+  background: var(--orange);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 32px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.submit-btn:hover { opacity: 0.88; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  margin-top: 48px;
+}
+.footer-ad { text-align: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.footer-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 28px;
+  padding: 32px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.footer-col h4 { font-size: 13px; font-weight: 600; color: var(--orange); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+.footer-col p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+.footer-col a { display: block; font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; transition: color 0.2s; }
+.footer-col a:hover { color: var(--orange); }
+.footer-bottom {
+  text-align: center;
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.footer-bottom .disclaimer { max-width: 700px; margin: 0 auto 6px; font-size: 11px; line-height: 1.6; }
+
+/* ============================================================
+   LOADING SKELETON
+   ============================================================ */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-card-hover) 50%, var(--bg-card) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease infinite;
+  border-radius: 6px;
+  color: transparent !important;
+}
+@keyframes shimmer { from{background-position:200%} to{background-position:-200%} }
+
+/* ============================================================
+   TOAST NOTIFICATION
+   ============================================================ */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 30px;
+  padding: 10px 24px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  box-shadow: var(--shadow);
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  z-index: 999;
+  white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+@media(max-width: 768px) {
+  .nav-links { display: none; }
+  .price-usd { font-size: 32px; }
+  .hero { padding: 20px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .calc-row { grid-template-columns: 1fr; }
+  .content-card { padding: 20px; }
+}
+@media(max-width: 480px) {
+  .price-usd { font-size: 26px; }
+  .hero { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Copied!</div>
+
+<!-- ===========================
+     TOP AD BANNER
+     HOW TO REPLACE:
+     Remove the .ad-slot div and paste your AdSense <ins> code here
+     =========================== -->
+<div class="ad-top-wrap">
+  <span class="ad-label">Advertisement — Support this free tool by clicking ads</span>
+  <div class="ad-slot leaderboard" onclick="trackAd('top-banner')">
+    <!-- REPLACE BELOW WITH REAL ADSENSE CODE:
+    <ins class="adsbygoogle" style="display:inline-block;width:728px;height:90px"
+         data-ad-client="ca-pub-YOUR-ID" data-ad-slot="YOUR-SLOT-ID"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    -->
+    📢 728×90 — Replace with Google AdSense or PropellerAds code
+  </div>
+</div>
+
+<!-- SUPPORT NOTE -->
+<div class="container" style="padding-top:8px">
+  <div class="support-note">
+    🙏 This tool is 100% free. Clicking the ads above helps us keep it running. Thank you for your support!
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <div class="btc-icon">₿</div>
+        <span>CryptoTrack <span style="color:var(--orange)">India</span></span>
+      </div>
+      <div class="nav-links">
+        <button class="nav-link active" onclick="showPage('home', this)">Live Price</button>
+        <button class="nav-link" onclick="showPage('about', this)">About</button>
+        <button class="nav-link" onclick="showPage('contact', this)">Contact</button>
+        <button class="nav-link" onclick="showPage('privacy', this)">Privacy</button>
+      </div>
+      <div class="nav-right">
+        <div class="live-dot"><div class="dot"></div><span id="liveStatus">LIVE</span></div>
+        <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- NEWS TICKER -->
+<div class="ticker">
+  <span class="ticker-inner" id="tickerText">
+    ₿ Bitcoin Price Tracker — Updated every 60 seconds &nbsp;|&nbsp;
+    💰 Earn with us: Click ads to support this free tool &nbsp;|&nbsp;
+    📈 Track BTC, ETH, BNB prices live &nbsp;|&nbsp;
+    🇮🇳 Best Bitcoin tracker in India — INR prices updated live &nbsp;|&nbsp;
+    🎯 Open a Binance account with our link and get 10% fee discount! &nbsp;|&nbsp;
+    🔥 CoinDCX — India's best crypto exchange. Sign up free!
+  </span>
+</div>
+
+<!-- ================================================
+     HOME PAGE
+     ================================================ -->
+<div id="page-home" class="page-section active">
+<div class="container">
+  <div class="page-grid">
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+      <!-- HERO PRICE CARD -->
+      <div class="hero" id="heroPriceCard">
+        <div class="hero-top">
+          <div class="coin-name">
+            <div class="coin-icon">₿</div>
+            <div class="coin-label">
+              <h1>Bitcoin</h1>
+              <p>BTC · Rank #1 · CoinGecko API</p>
+            </div>
+          </div>
+          <button class="refresh-btn" onclick="fetchPrice()" id="refreshBtn">
+            <svg id="refreshIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 1 0 5.64 5.64L1 10m22 4-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+            Refresh
+          </button>
+        </div>
+
+        <div class="price-display">
+          <div class="price-usd skeleton" id="priceUSD" style="min-width:220px;height:48px">Loading...</div>
+          <div class="price-inr skeleton" id="priceINR" style="min-width:140px;height:22px">Loading...</div>
+          <div class="price-change" id="priceChange">—</div>
+        </div>
+        <div class="last-updated" id="lastUpdated">Fetching data...</div>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-label">Market Cap</div>
+            <div class="stat-value skeleton" id="statMarketCap" style="min-width:80px;height:18px">—</div>
+            <div class="stat-sub" id="statMarketCapINR">—</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">24h Volume</div>
+            <div class="stat-value skeleton" id="statVolume" style="min-width:80px;height:18px">—</div>
+            <div class="stat-sub" id="statVolumeINR">—</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Circulating Supply</div>
+            <div class="stat-value skeleton" id="statSupply" style="min-width:80px;height:18px">—</div>
+            <div class="stat-sub">Max: 21M BTC</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">All Time High</div>
+            <div class="stat-value" id="statATH">—</div>
+            <div class="stat-sub" id="statATHDate">—</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">24h High</div>
+            <div class="stat-value" id="stat24hHigh" style="color:var(--green)">—</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">24h Low</div>
+            <div class="stat-value" id="stat24hLow" style="color:var(--red)">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRICE CHART -->
+      <div class="chart-card">
+        <div class="card-header">
+          <div class="card-title">BTC/USD Price Chart</div>
+          <div class="chart-periods">
+            <button class="period-btn active" onclick="loadChart(7, this)">7D</button>
+            <button class="period-btn" onclick="loadChart(14, this)">14D</button>
+            <button class="period-btn" onclick="loadChart(30, this)">30D</button>
+            <button class="period-btn" onclick="loadChart(90, this)">90D</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="priceChart"></canvas>
+        </div>
+      </div>
+
+      <!-- AFFILIATE EXCHANGES -->
+      <div class="section-title">Top Crypto Exchanges — Open a Free Account</div>
+      <!--
+        ===== AFFILIATE LINKS =====
+        Replace # href with your real affiliate links from:
+        - Binance: referral.binance.com/en/register
+        - CoinDCX: coindcx.com/affiliate
+        - WazirX: wazirx.com/affiliate
+        Each signup earns you commission!
+      -->
+      <div class="affiliate-grid">
+        <a class="aff-card" href="#" target="_blank" rel="noopener" onclick="trackAff('binance')">
+          <div class="aff-logo">🟡</div>
+          <div class="aff-name">Binance</div>
+          <div class="aff-offer">10% fee cashback</div>
+          <div class="aff-badge">AFFILIATE</div>
+        </a>
+        <a class="aff-card" href="#" target="_blank" rel="noopener" onclick="trackAff('coindcx')">
+          <div class="aff-logo">🔵</div>
+          <div class="aff-name">CoinDCX</div>
+          <div class="aff-offer">₹100 on first trade</div>
+          <div class="aff-badge">INDIA #1</div>
+        </a>
+        <a class="aff-card" href="#" target="_blank" rel="noopener" onclick="trackAff('wazirx')">
+          <div class="aff-logo">🟠</div>
+          <div class="aff-name">WazirX</div>
+          <div class="aff-offer">Zero deposit fees</div>
+          <div class="aff-badge">AFFILIATE</div>
+        </a>
+        <a class="aff-card" href="#" target="_blank" rel="noopener" onclick="trackAff('zebpay')">
+          <div class="aff-logo">🟢</div>
+          <div class="aff-name">ZebPay</div>
+          <div class="aff-offer">₹50 signup bonus</div>
+          <div class="aff-badge">TRUSTED</div>
+        </a>
+      </div>
+
+      <!-- MIDDLE AD BANNER -->
+      <div class="ad-middle">
+        <span class="ad-label">Advertisement</span>
+        <div class="ad-slot infeed" onclick="trackAd('mid-feed')" style="max-width:100%">
+          <!-- REPLACE WITH: <ins class="adsbygoogle" ... ></ins> -->
+          📢 In-Feed Ad — 468×90 — Replace with AdSense or Adsterra code
+        </div>
+      </div>
+
+      <!-- BTC CALCULATOR -->
+      <div class="calc-card">
+        <div class="card-header">
+          <div class="card-title">₿ Bitcoin Calculator</div>
+        </div>
+        <div class="calc-row">
+          <div class="input-group">
+            <label>Amount</label>
+            <input type="number" id="calcAmount" value="1" step="0.0001" oninput="calculate()" placeholder="Enter amount">
+          </div>
+          <div class="input-group">
+            <label>From Currency</label>
+            <select id="calcFrom" onchange="calculate()">
+              <option value="btc">BTC — Bitcoin</option>
+              <option value="usd">USD — US Dollar</option>
+              <option value="inr">INR — Indian Rupee</option>
+            </select>
+          </div>
+        </div>
+        <div class="calc-result" id="calcResult">
+          Enter amount above to convert
+        </div>
+      </div>
+
+    </div><!-- /main -->
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- STICKY AD -->
+      <div class="sticky-ad sidebar-card" style="padding:12px;text-align:center;">
+        <span class="ad-label">Advertisement</span>
+        <div class="ad-slot medium-rect" onclick="trackAd('sidebar-med')">
+          <!-- REPLACE WITH: <ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" data-ad-client="ca-pub-YOUR-ID" data-ad-slot="YOUR-SLOT"></ins> -->
+          📢 300×250<br>Medium Rectangle<br>AdSense / Adsterra
+        </div>
+      </div>
+
+      <!-- QUICK STATS -->
+      <div class="sidebar-card">
+        <h3>Market Overview</h3>
+        <div class="quick-stat">
+          <span class="qs-label">BTC Dominance</span>
+          <span class="qs-value" id="sbDominance">—</span>
+        </div>
+        <div class="quick-stat">
+          <span class="qs-label">Fear & Greed</span>
+          <span class="qs-value" id="sbFearGreed" style="color:var(--green)">—</span>
+        </div>
+        <div class="quick-stat">
+          <span class="qs-label">1h Change</span>
+          <span class="qs-value" id="sb1h">—</span>
+        </div>
+        <div class="quick-stat">
+          <span class="qs-label">7d Change</span>
+          <span class="qs-value" id="sb7d">—</span>
+        </div>
+        <div class="quick-stat">
+          <span class="qs-label">30d Change</span>
+          <span class="qs-value" id="sb30d">—</span>
+        </div>
+        <div class="quick-stat">
+          <span class="qs-label">Halving Progress</span>
+          <span class="qs-value" style="color:var(--orange)">~96%</span>
+        </div>
+      </div>
+
+      <!-- DONATE / UPI SECTION -->
+      <!--
+        ===== HOW TO SET UP UPI DONATIONS =====
+        1. Replace 'yourname@okhdfcbank' with your real UPI ID
+        2. Generate a QR code at upicode.com or pay.google.com
+        3. Replace the mock QR below with <img src="your-qr.png">
+        4. Update bank details below
+      -->
+      <div class="sidebar-card">
+        <h3>☕ Support Us</h3>
+        <div class="upi-section">
+          <div class="qr-placeholder">
+            <canvas id="mockQR" width="124" height="124"></canvas>
+            <!-- REPLACE ABOVE WITH: <img src="your-upi-qr-code.png" alt="UPI QR"> -->
+          </div>
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">Scan to pay via PhonePe / GPay / Paytm</p>
+
+          <div class="upi-id-box">
+            <!-- REPLACE WITH YOUR UPI ID -->
+            <span id="upiIdText">yourname@okhdfcbank</span>
+            <button class="copy-btn" onclick="copyUPI()">📋</button>
+          </div>
+
+          <div class="bank-details">
+            <!-- REPLACE WITH YOUR BANK DETAILS -->
+            <div class="bank-row"><span class="bank-key">Account Name</span><span class="bank-val">Your Full Name</span></div>
+            <div class="bank-row"><span class="bank-key">Account No.</span><span class="bank-val">XXXX XXXX XXXX</span></div>
+            <div class="bank-row"><span class="bank-key">IFSC Code</span><span class="bank-val">HDFC0001234</span></div>
+            <div class="bank-row"><span class="bank-key">Bank Name</span><span class="bank-val">HDFC Bank</span></div>
+          </div>
+
+          <div class="donate-btns">
+            <!-- REPLACE href WITH YOUR RAZORPAY / BUY ME A COFFEE LINK -->
+            <a href="https://buymeacoffee.com/yourusername" target="_blank" class="donate-btn btn-coffee">☕ Buy Me a Coffee</a>
+            <a href="upi://pay?pa=yourname@okhdfcbank&pn=CryptoTrack+India&am=&cu=INR" class="donate-btn btn-upi">₹ Pay via UPI</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- LARGE SIDEBAR AD -->
+      <div class="sidebar-card" style="padding:12px;text-align:center;">
+        <span class="ad-label">Advertisement</span>
+        <div class="ad-slot" style="width:268px;height:200px;margin:0 auto" onclick="trackAd('sidebar-large')">
+          📢 300×600<br>Half Page Ad<br>Replace with AdSense
+        </div>
+      </div>
+
+    </div><!-- /sidebar -->
+
+  </div><!-- /page-grid -->
+</div><!-- /container -->
+</div><!-- /home page -->
+
+<!-- ================================================
+     ABOUT PAGE
+     ================================================ -->
+<div id="page-about" class="page-section">
+<div class="container" style="padding-top:32px">
+  <div class="content-card">
+    <h2>About CryptoTrack India</h2>
+    <p>CryptoTrack India is a free, real-time Bitcoin price tracker designed specifically for Indian crypto enthusiasts. We provide live BTC prices in both USD and INR, powered by the CoinGecko API.</p>
+    <h3>How It Works</h3>
+    <p>Our tracker fetches live Bitcoin data from the CoinGecko public API every 60 seconds. No signup or registration required — completely free to use.</p>
+    <ul>
+      <li>Real-time BTC/USD and BTC/INR prices</li>
+      <li>7-day, 14-day, 30-day and 90-day price charts</li>
+      <li>Market cap, volume, and supply data</li>
+      <li>Built-in BTC ↔ INR ↔ USD calculator</li>
+    </ul>
+    <h3>Data Source</h3>
+    <p>All cryptocurrency data is sourced from the <a href="https://www.coingecko.com" target="_blank">CoinGecko API</a> — a trusted, free cryptocurrency data provider used by thousands of websites globally. Data refreshes automatically every 60 seconds.</p>
+    <h3>Disclaimer</h3>
+    <p>This website is for informational purposes only. Cryptocurrency prices are highly volatile. Never invest more than you can afford to lose. Always do your own research (DYOR) before making any investment decisions.</p>
+    <h3>Contact</h3>
+    <p>Have suggestions or found a bug? <button onclick="showPage('contact', null)" style="background:none;border:none;color:var(--orange);cursor:pointer;font-size:inherit;font-family:inherit;font-weight:600;">Contact us here →</button></p>
+  </div>
+</div>
+</div>
+
+<!-- ================================================
+     CONTACT PAGE
+     ================================================ -->
+<div id="page-contact" class="page-section">
+<div class="container" style="padding-top:32px">
+  <div class="content-card">
+    <h2>Contact Us</h2>
+    <p>Have a question, suggestion, or want to advertise with us? We'd love to hear from you.</p>
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" placeholder="Enter your name">
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="your@email.com">
+    </div>
+    <div class="form-group">
+      <label>Subject</label>
+      <input type="text" placeholder="What's this about?">
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="Write your message here..."></textarea>
+    </div>
+    <button class="submit-btn" onclick="submitForm()">Send Message →</button>
+    <p style="margin-top:20px;font-size:13px;color:var(--text-muted);">
+      You can also email us directly at:
+      <!-- REPLACE WITH YOUR EMAIL -->
+      <a href="mailto:contact@yourdomain.com">contact@yourdomain.com</a>
+    </p>
+    <p style="font-size:13px;color:var(--text-muted)">
+      📢 <strong style="color:var(--text-secondary)">Want to advertise?</strong> We offer banner ads, sponsored posts, and affiliate partnerships. Contact us for our media kit.
+    </p>
+  </div>
+</div>
+</div>
+
+<!-- ================================================
+     PRIVACY POLICY PAGE
+     (Required for Google AdSense)
+     ================================================ -->
+<div id="page-privacy" class="page-section">
+<div class="container" style="padding-top:32px">
+  <div class="content-card">
+    <h2>Privacy Policy</h2>
+    <p><strong style="color:var(--text-primary)">Last Updated: January 2025</strong></p>
+
+    <h3>1. Information We Collect</h3>
+    <p>CryptoTrack India does not collect personal information. We use cookies and similar tracking technologies for analytics and advertising purposes only.</p>
+
+    <h3>2. Google AdSense & Advertising</h3>
+    <p>We use Google AdSense to display advertisements. Google may use cookies to serve ads based on your prior visits to this website or other websites. You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank">Google's Ads Settings</a>.</p>
+    <p>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits. Google's use of advertising cookies enables it and its partners to serve ads to our users based on their visit to our sites and/or other sites on the Internet.</p>
+
+    <h3>3. Analytics</h3>
+    <p>We may use Google Analytics to understand how visitors use our website. This data is anonymous and aggregated. No personal information is collected.</p>
+
+    <h3>4. Cookies</h3>
+    <p>We use cookies to:</p>
+    <ul>
+      <li>Remember your dark/light mode preference</li>
+      <li>Serve relevant advertisements (via Google AdSense)</li>
+      <li>Analyze website traffic (via Google Analytics)</li>
+    </ul>
+    <p>You can control or delete cookies through your browser settings at any time.</p>
+
+    <h3>5. Third-Party Links</h3>
+    <p>Our website contains affiliate links to crypto exchanges. When you click these links and sign up, we may earn a commission. This does not affect the price you pay.</p>
+
+    <h3>6. Data Security</h3>
+    <p>We do not store any personal data on our servers. All cryptocurrency data is fetched directly from CoinGecko's public API.</p>
+
+    <h3>7. Changes to This Policy</h3>
+    <p>We may update this Privacy Policy periodically. Continued use of this website after changes constitutes acceptance of the new policy.</p>
+
+    <h3>8. Contact</h3>
+    <p>For privacy-related questions, email us at <a href="mailto:privacy@yourdomain.com">privacy@yourdomain.com</a></p>
+
+    <p style="margin-top:24px;padding:14px;background:var(--orange-dim);border-radius:var(--radius-sm);font-size:12px;color:var(--text-secondary);">
+      This privacy policy is required for Google AdSense approval. Make sure to update the contact email and domain before submitting your AdSense application.
+    </p>
+  </div>
+</div>
+</div>
+
+<!-- ================================================
+     FOOTER
+     ================================================ -->
+<footer class="footer">
+  <div class="footer-ad">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-slot leaderboard" style="margin:0 auto" onclick="trackAd('footer-banner')">
+      📢 728×90 Footer Ad — Replace with AdSense code
+    </div>
+  </div>
+
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>CryptoTrack India</h4>
+      <p>Free real-time Bitcoin price tracker for India. BTC/INR and BTC/USD updated every 60 seconds. Powered by CoinGecko API.</p>
+      <p style="margin-top:10px;">Made with ❤️ in Karnataka, India</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#" onclick="showPage('home',null)">Live BTC Price</a>
+      <a href="#" onclick="showPage('about',null)">About Us</a>
+      <a href="#" onclick="showPage('contact',null)">Contact</a>
+      <a href="#" onclick="showPage('privacy',null)">Privacy Policy</a>
+    </div>
+    <div class="footer-col">
+      <h4>Crypto Exchanges</h4>
+      <!-- REPLACE WITH YOUR AFFILIATE LINKS -->
+      <a href="#" target="_blank" onclick="trackAff('binance')">Binance — 10% Cashback ↗</a>
+      <a href="#" target="_blank" onclick="trackAff('coindcx')">CoinDCX — ₹100 Bonus ↗</a>
+      <a href="#" target="_blank" onclick="trackAff('wazirx')">WazirX — Zero Fees ↗</a>
+      <a href="#" target="_blank" onclick="trackAff('zebpay')">ZebPay — ₹50 Signup ↗</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support Us</h4>
+      <a href="https://buymeacoffee.com/yourusername" target="_blank">☕ Buy Me a Coffee</a>
+      <a href="upi://pay?pa=yourname@okhdfcbank">₹ Pay via UPI</a>
+      <a href="#" onclick="showPage('contact',null)">📢 Advertise With Us</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="disclaimer">
+      Disclaimer: Cryptocurrency investments are subject to market risks. CryptoTrack India is for informational purposes only and does not provide financial advice. Always do your own research before investing.
+    </div>
+    © 2025 CryptoTrack India · All Rights Reserved · Powered by CoinGecko API ·
+    <span style="color:var(--orange)">Earning through: AdSense · Affiliate Links · UPI Donations</span>
+  </div>
+</footer>
+
+<!-- ================================================
+     JAVASCRIPT
+     ================================================ -->
+<script>
+/* ==========================================================
+   CONFIGURATION — CHANGE THESE VALUES
+   ========================================================== */
+const CONFIG = {
+  // API: CoinGecko free public API (no key required)
+  // To change crypto: replace 'bitcoin' with 'ethereum', 'solana', etc.
+  // To change currency: replace 'inr' with 'gbp', 'eur', etc.
+  API_URL: 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin&order=market_cap_desc&per_page=1&page=1&sparkline=false&price_change_percentage=1h%2C24h%2C7d%2C30d',
+  CHART_API: 'https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=',
+  USD_TO_INR: 83.5, // Update this or fetch from a currency API
+  REFRESH_INTERVAL: 60000, // 60 seconds
+  UPI_ID: 'yourname@okhdfcbank', // CHANGE THIS
+};
+
+/* ==========================================================
+   STATE
+   ========================================================== */
+let currentPrice = 0;
+let priceChart = null;
+let refreshTimer = null;
+let adViews = parseInt(localStorage.getItem('ct_adviews') || '0');
+let adClicks = parseInt(localStorage.getItem('ct_adclicks') || '0');
+let affClicks = parseInt(localStorage.getItem('ct_affclicks') || '0');
+
+/* ==========================================================
+   THEME TOGGLE
+   ========================================================== */
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙';
+  localStorage.setItem('ct_theme', isDark ? 'light' : 'dark');
+  if(priceChart) updateChartTheme();
+}
+// Restore theme
+const savedTheme = localStorage.getItem('ct_theme');
+if(savedTheme) {
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  if(savedTheme === 'light') document.getElementById('themeBtn').textContent = '☀️';
+}
+
+/* ==========================================================
+   PAGE NAVIGATION
+   ========================================================== */
+function showPage(page, btn) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+}
+
+/* ==========================================================
+   FETCH BITCOIN PRICE
+   ========================================================== */
+async function fetchPrice() {
+  const btn = document.getElementById('refreshBtn');
+  const icon = document.getElementById('refreshIcon');
+  btn.classList.add('spinning');
+
+  try {
+    const res = await fetch(CONFIG.API_URL);
+    if(!res.ok) throw new Error('API error');
+    const [data] = await res.json();
+
+    currentPrice = data.current_price;
+    const inrPrice = data.current_price * CONFIG.USD_TO_INR;
+    const change24h = data.price_change_percentage_24h || 0;
+    const change24hVal = data.price_change_24h || 0;
+
+    // Remove skeletons
+    ['priceUSD','priceINR','statMarketCap','statVolume','statSupply'].forEach(id => {
+      document.getElementById(id).classList.remove('skeleton');
+    });
+
+    // Price USD
+    document.getElementById('priceUSD').textContent = '$' + formatNum(data.current_price, 2);
+
+    // Price INR
+    document.getElementById('priceINR').textContent = '₹' + formatNum(inrPrice, 0);
+
+    // 24h Change
+    const changeEl = document.getElementById('priceChange');
+    const isUp = change24h >= 0;
+    changeEl.textContent = (isUp ? '▲ ' : '▼ ') + Math.abs(change24h).toFixed(2) + '% ($' + Math.abs(change24hVal).toFixed(0) + ')';
+    changeEl.className = 'price-change ' + (isUp ? 'up' : 'down');
+
+    // Stats
+    document.getElementById('statMarketCap').textContent = '$' + formatLarge(data.market_cap);
+    document.getElementById('statMarketCapINR').textContent = '₹' + formatLarge(data.market_cap * CONFIG.USD_TO_INR);
+    document.getElementById('statVolume').textContent = '$' + formatLarge(data.total_volume);
+    document.getElementById('statVolumeINR').textContent = '₹' + formatLarge(data.total_volume * CONFIG.USD_TO_INR);
+    document.getElementById('statSupply').textContent = formatLarge(data.circulating_supply) + ' BTC';
+    document.getElementById('statATH').textContent = '$' + formatNum(data.ath, 0);
+    document.getElementById('statATHDate').textContent = data.ath_date ? new Date(data.ath_date).toLocaleDateString('en-IN',{month:'short',year:'numeric'}) : '';
+    document.getElementById('stat24hHigh').textContent = '$' + formatNum(data.high_24h, 2);
+    document.getElementById('stat24hLow').textContent = '$' + formatNum(data.low_24h, 2);
+
+    // Sidebar
+    document.getElementById('sb1h').textContent = formatChange(data.price_change_percentage_1h_in_currency);
+    colorize('sb1h', data.price_change_percentage_1h_in_currency);
+    document.getElementById('sb7d').textContent = formatChange(data.price_change_percentage_7d_in_currency);
+    colorize('sb7d', data.price_change_percentage_7d_in_currency);
+    document.getElementById('sb30d').textContent = formatChange(data.price_change_percentage_30d_in_currency);
+    colorize('sb30d', data.price_change_percentage_30d_in_currency);
+    document.getElementById('sbDominance').textContent = '~54%'; // Static; can fetch from global API
+    document.getElementById('sbFearGreed').textContent = 'Greed (72)'; // Static; fetch from fear-greed API if needed
+
+    // Ticker update
+    document.getElementById('tickerText').textContent =
+      '₿ BTC/USD: $' + formatNum(data.current_price,2) +
+      ' (' + (isUp?'▲':'▼') + change24h.toFixed(2) + '%)' +
+      '   |   ₿ BTC/INR: ₹' + formatNum(inrPrice,0) +
+      '   |   Market Cap: $' + formatLarge(data.market_cap) +
+      '   |   Volume: $' + formatLarge(data.total_volume) +
+      '   |   Click ads to support this free tool! 🙏';
+
+    // Last updated
+    const now = new Date();
+    document.getElementById('lastUpdated').textContent =
+      'Last updated: ' + now.toLocaleTimeString('en-IN') + ' IST · Auto-refreshes every 60s';
+
+    // Calculator
+    calculate();
+
+  } catch(err) {
+    document.getElementById('priceUSD').textContent = 'API Error — Retry in 60s';
+    document.getElementById('lastUpdated').textContent = 'Failed to fetch. Check internet connection.';
+    console.error('Fetch error:', err);
+  }
+
+  btn.classList.remove('spinning');
+}
+
+/* ==========================================================
+   FORMAT HELPERS
+   ========================================================== */
+function formatNum(n, dec=2) {
+  if(!n) return '—';
+  return Number(n).toLocaleString('en-IN', {minimumFractionDigits:dec, maximumFractionDigits:dec});
+}
+function formatLarge(n) {
+  if(!n) return '—';
+  if(n >= 1e12) return (n/1e12).toFixed(2) + 'T';
+  if(n >= 1e9)  return (n/1e9).toFixed(2) + 'B';
+  if(n >= 1e6)  return (n/1e6).toFixed(2) + 'M';
+  return n.toLocaleString('en-IN');
+}
+function formatChange(v) {
+  if(v == null) return '—';
+  return (v >= 0 ? '▲ +' : '▼ ') + v.toFixed(2) + '%';
+}
+function colorize(id, v) {
+  document.getElementById(id).style.color = v >= 0 ? 'var(--green)' : 'var(--red)';
+}
+
+/* ==========================================================
+   PRICE CHART
+   ========================================================== */
+async function loadChart(days, btn) {
+  if(btn) {
+    document.querySelectorAll('.period-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  try {
+    const res = await fetch(CONFIG.CHART_API + days);
+    const data = await res.json();
+    const prices = data.prices;
+    const labels = prices.map(p => {
+      const d = new Date(p[0]);
+      return days <= 14 ? d.toLocaleDateString('en-IN',{month:'short',day:'numeric'}) :
+             d.toLocaleDateString('en-IN',{month:'short',day:'numeric'});
+    });
+    const values = prices.map(p => p[1]);
+
+    const isUp = values[values.length-1] >= values[0];
+    const color = isUp ? '#00C896' : '#FF4757';
+    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+    const gridColor = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)';
+    const textColor = isDark ? '#666' : '#999';
+
+    if(priceChart) priceChart.destroy();
+    const ctx = document.getElementById('priceChart').getContext('2d');
+    const grad = ctx.createLinearGradient(0,0,0,260);
+    grad.addColorStop(0, color + '30');
+    grad.addColorStop(1, color + '00');
+
+    priceChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [{
+          data: values,
+          borderColor: color,
+          backgroundColor: grad,
+          borderWidth: 2,
+          pointRadius: 0,
+          pointHoverRadius: 4,
+          fill: true,
+          tension: 0.4,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode:'index', intersect:false },
+        plugins: {
+          legend: { display:false },
+          tooltip: {
+            backgroundColor: isDark ? '#1A1A1A' : '#fff',
+            titleColor: isDark ? '#999' : '#555',
+            bodyColor: isDark ? '#F5F5F5' : '#111',
+            borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
+            borderWidth: 1,
+            callbacks: {
+              label: ctx => '$' + ctx.parsed.y.toLocaleString('en-IN', {maximumFractionDigits:0})
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: gridColor },
+            ticks: { color: textColor, maxTicksLimit: 8, font:{size:11} },
+            border: { display:false }
+          },
+          y: {
+            position:'right',
+            grid: { color: gridColor },
+            ticks: {
+              color: textColor,
+              font:{size:11},
+              callback: v => '$' + formatLarge(v)
+            },
+            border: { display:false }
+          }
+        }
+      }
+    });
+  } catch(e) {
+    console.error('Chart error:', e);
+  }
+}
+function updateChartTheme() { loadChart(7, null); }
+
+/* ==========================================================
+   CALCULATOR
+   ========================================================== */
+function calculate() {
+  if(!currentPrice) return;
+  const amount = parseFloat(document.getElementById('calcAmount').value) || 0;
+  const from = document.getElementById('calcFrom').value;
+  let result = '';
+
+  if(from === 'btc') {
+    const usd = amount * currentPrice;
+    const inr = usd * CONFIG.USD_TO_INR;
+    result = '= $' + formatNum(usd, 2) + ' USD = ₹' + formatNum(inr, 0) + ' INR';
+  } else if(from === 'usd') {
+    const btc = amount / currentPrice;
+    const inr = amount * CONFIG.USD_TO_INR;
+    result = '= ' + btc.toFixed(6) + ' BTC = ₹' + formatNum(inr, 0) + ' INR';
+  } else if(from === 'inr') {
+    const usd = amount / CONFIG.USD_TO_INR;
+    const btc = usd / currentPrice;
+    result = '= ' + btc.toFixed(6) + ' BTC = $' + formatNum(usd, 2) + ' USD';
+  }
+  document.getElementById('calcResult').textContent = result || 'Enter amount above to convert';
+}
+
+/* ==========================================================
+   UPI COPY
+   ========================================================== */
+function copyUPI() {
+  navigator.clipboard.writeText(CONFIG.UPI_ID).then(() => showToast('✓ UPI ID copied!'));
+}
+
+/* ==========================================================
+   TOAST
+   ========================================================== */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+/* ==========================================================
+   AD TRACKING (Replace with real analytics)
+   ========================================================== */
+function trackAd(placement) {
+  adClicks++;
+  localStorage.setItem('ct_adclicks', adClicks);
+  showToast('Thanks for supporting us! 🙏');
+  // Add real analytics here: gtag('event', 'ad_click', {placement});
+}
+function trackAff(exchange) {
+  affClicks++;
+  localStorage.setItem('ct_affclicks', affClicks);
+  // Track affiliate click: gtag('event', 'affiliate_click', {exchange});
+  console.log('Affiliate click:', exchange);
+}
+
+/* ==========================================================
+   CONTACT FORM
+   ========================================================== */
+function submitForm() {
+  showToast('✓ Message sent! We\'ll reply within 24 hours.');
+  // Connect to Formspree, EmailJS, or your backend here
+  // Formspree: <form action="https://formspree.io/f/YOUR-ID" method="POST">
+}
+
+/* ==========================================================
+   MOCK QR CODE GENERATOR (CSS-based)
+   Replace this with a real QR image!
+   ========================================================== */
+function drawMockQR() {
+  const canvas = document.getElementById('mockQR');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const size = 124;
+  ctx.fillStyle = 'white';
+  ctx.fillRect(0, 0, size, size);
+  const cells = 10;
+  const cell = (size - 16) / cells;
+  ctx.fillStyle = '#111';
+  // Corners
+  [[1,1],[1,8],[8,1]].forEach(([cx,cy]) => {
+    ctx.fillRect(8+cx*cell-cell*0.5, 8+cy*cell-cell*0.5, cell*2.5, cell*2.5);
+    ctx.fillStyle = 'white';
+    ctx.fillRect(8+cx*cell, 8+cy*cell, cell*1.5, cell*1.5);
+    ctx.fillStyle = '#111';
+    ctx.fillRect(8+cx*cell+cell*0.25, 8+cy*cell+cell*0.25, cell, cell);
+    ctx.fillStyle = '#111';
+  });
+  // Random data cells
+  for(let i=0;i<cells;i++) for(let j=0;j<cells;j++) {
+    if(Math.random()>0.55) ctx.fillRect(8+i*cell, 8+j*cell, cell-1, cell-1);
+  }
+  ctx.fillStyle = '#F7931A';
+  ctx.font = 'bold 9px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('UPI', size/2, size-3);
+}
+
+/* ==========================================================
+   AUTO REFRESH TIMER
+   ========================================================== */
+function startAutoRefresh() {
+  if(refreshTimer) clearInterval(refreshTimer);
+  refreshTimer = setInterval(() => {
+    fetchPrice();
+    // Ad view tracking (1 impression per auto-refresh)
+    adViews++;
+    localStorage.setItem('ct_adviews', adViews);
+  }, CONFIG.REFRESH_INTERVAL);
+}
+
+/* ==========================================================
+   INIT
+   ========================================================== */
+window.addEventListener('DOMContentLoaded', () => {
+  fetchPrice();
+  loadChart(7, null);
+  drawMockQR();
+  startAutoRefresh();
+});
+
+/* ==========================================================
+   SITEMAP & ROBOTS (Add these as separate files when hosting)
+
+   robots.txt:
+   -----------
+   User-agent: *
+   Allow: /
+   Sitemap: https://yourdomain.com/sitemap.xml
+
+   sitemap.xml:
+   ------------
+   <?xml version="1.0" encoding="UTF-8"?>
+   <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+     <url><loc>https://yourdomain.com/</loc><changefreq>hourly</changefreq><priority>1.0</priority></url>
+     <url><loc>https://yourdomain.com/about</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+     <url><loc>https://yourdomain.com/privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+   </urlset>
+   ========================================================== */
+</script>
+
+</body>
+</html>
